@@ -4,239 +4,341 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudip Kumar Paudel | Data Science, Physics and Analytics</title>
-<meta name="description" content="Sudip Kumar Paudel - MSc Data Science and Analytics student at EPITA Paris, BSc Physics from Tribhuvan University. Forecasting for energy and space weather.">
+<meta name="description" content="Sudip Kumar Paudel - MSc Data Science and Analytics student at EPITA Paris. Forecasting for energy and space weather.">
 <style>
   :root {
-    --ink: #1d1f24;
-    --soft: #5a5f6b;
-    --line: #e4e2dc;
-    --paper: #ffffff;
-    --sun: #e8a13a;
-    --sun-deep: #d1782a;
-    --link: #1f4e8c;
+    --bg: #eceef1;
+    --bg2: #e3e6ea;
+    --card: #ffffff;
+    --ink: #1b1f27;
+    --soft: #5d6470;
+    --faint: #8a909b;
+    --line: #d5d9df;
+    --sun: #f0a23b;
+    --sun-deep: #d9782b;
+    --accent: #2f5d9e;
+    --green: #2e9e62;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    line-height: 1.65;
-  }
-  a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(31,78,140,0.25); }
-  a:hover { border-bottom-color: var(--link); }
-  .page { max-width: 760px; margin: 0 auto; padding: 0 22px; }
-  .sans { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-
-  /* top */
   html, body { overflow-x: hidden; }
-  .top { position: relative; padding: 70px 0 30px; overflow: hidden; }
-  .sky { position: absolute; top: 0; right: -120px; width: 520px; height: 420px; pointer-events: none; }
-  .top .inner { position: relative; }
-  h1 { font-weight: normal; font-size: 42px; line-height: 1.15; letter-spacing: -0.3px; }
-  .role { margin-top: 8px; color: var(--soft); font-style: italic; }
-  .links { margin-top: 18px; font-size: 15px; }
-  .links a { margin-right: 16px; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.65; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
 
-  /* moon phases divider */
-  .phases { display: flex; gap: 14px; align-items: center; margin: 34px 0 6px; }
-  .phases svg { width: 16px; height: 16px; }
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(236,238,241,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { height: 58px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--mono); font-size: 14px; color: var(--ink); }
+  .brand b { color: var(--sun-deep); font-weight: 600; }
+  .menu a { font-family: var(--mono); font-size: 13.5px; color: var(--soft); margin-left: 22px; }
+  .menu a:hover { color: var(--ink); text-decoration: none; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 70px; }
+  .sky { position: absolute; right: -90px; top: -10px; width: 560px; height: 460px; pointer-events: none; }
+  .sky .orbit-a { transform-origin: 400px 170px; animation: spin 60s linear infinite; }
+  .sky .orbit-b { transform-origin: 400px 170px; animation: spin 110s linear infinite; }
+  .sky .orbit-c { transform-origin: 400px 170px; animation: spin 180s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .sky g { animation: none !important; } }
+  .hero .wrap { position: relative; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--soft); background: var(--card); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(46,158,98,0.18); }
+  h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.05; letter-spacing: -1.2px; margin: 20px 0 12px; font-weight: 750; }
+  .tagline { font-family: var(--mono); font-size: 15px; color: var(--soft); }
+  .tagline span { color: var(--sun-deep); }
+  .lead { max-width: 560px; margin-top: 18px; font-size: 18px; color: #333a45; }
+  .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { font-family: var(--mono); font-size: 13.5px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn:hover { border-color: #aab1bb; text-decoration: none; }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.dark:hover { background: #2c3340; }
+
+  .phases { display: flex; gap: 10px; margin-top: 46px; align-items: center; }
+  .phases svg { width: 14px; height: 14px; }
   .phases .rule { flex: 1; height: 1px; background: var(--line); }
 
-  section { padding: 26px 0 8px; }
-  h2 {
-    font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--sun-deep); margin-bottom: 14px;
-  }
-  p { margin-bottom: 14px; }
-  .note { background: #fbf6ec; border-left: 3px solid var(--sun); padding: 12px 16px; margin: 6px 0 16px; font-size: 17px; }
+  /* sections */
+  section { padding: 56px 0; }
+  .label { font-family: var(--mono); font-size: 13px; color: var(--sun-deep); margin-bottom: 6px; }
+  h2 { font-size: 28px; letter-spacing: -0.5px; margin-bottom: 22px; }
 
-  .entry { padding: 14px 0 16px; border-bottom: 1px solid var(--line); }
-  .entry:last-child { border-bottom: none; }
-  .entry .head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
-  .entry h3 { font-size: 19px; font-weight: bold; }
-  .entry .when { color: var(--soft); font-size: 14px; white-space: nowrap; }
-  .entry .meta { color: var(--soft); font-size: 15px; font-style: italic; margin-bottom: 6px; }
-  .entry p { margin-bottom: 6px; font-size: 17px; }
-  .entry .tools { font-size: 13.5px; color: var(--soft); }
-  .entry .tools span + span::before { content: " · "; }
-  .entry .repo { font-size: 14.5px; }
+  .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
+  .about p { margin-bottom: 14px; color: #333a45; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .panel .bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #f6f7f9; }
+  .panel .bar i { width: 10px; height: 10px; border-radius: 50%; background: #d4d8de; }
+  .panel .bar span { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .panel pre { font-family: var(--mono); font-size: 13.2px; line-height: 1.75; padding: 16px 18px; white-space: pre-wrap; color: var(--ink); }
+  .k { color: var(--accent); } .s { color: #a5562a; } .c { color: var(--faint); }
 
-  .two { display: grid; grid-template-columns: 170px 1fr; gap: 6px 20px; font-size: 17px; }
-  .two dt { color: var(--soft); }
-  .two dd { margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 18px; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,31,39,0.07); }
+  .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .card .kind { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .card h3 { font-size: 18.5px; margin: 6px 0 8px; letter-spacing: -0.2px; }
+  .card p { font-size: 15.3px; color: var(--soft); margin-bottom: 12px; }
+  .metric { font-family: var(--mono); font-size: 13px; background: var(--bg); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; color: var(--ink); }
+  .metric b { color: var(--green); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tags span { font-family: var(--mono); font-size: 11.8px; color: var(--soft); background: var(--bg); padding: 3px 8px; border-radius: 6px; }
+  .card .repo { margin-top: 14px; font-family: var(--mono); font-size: 13px; }
+  .card.wide { grid-column: span 2; }
 
-  footer { margin: 40px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .timeline { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: none; }
+  .row .when { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 2px; }
+  .row h3 { font-size: 16.5px; }
+  .row p { font-size: 15px; color: var(--soft); }
 
-  @media (max-width: 700px) {
-    .sky { right: -220px; opacity: 0.55; }
-    h1 { font-size: 34px; }
-    .two { grid-template-columns: 1fr; }
-    .two dt { margin-top: 6px; }
-    .entry .head { flex-direction: column; gap: 0; }
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skills .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .skills h3 { font-family: var(--mono); font-size: 13px; color: var(--sun-deep); font-weight: 500; margin-bottom: 10px; }
+
+  .contact { background: var(--ink); color: #e9ecf1; border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #b9c0cb; max-width: 520px; margin-bottom: 22px; }
+  .contact .btn { background: transparent; color: #fff; border-color: #475061; }
+  .contact .btn.dark { background: var(--sun); color: #1b1f27; border-color: var(--sun); }
+  .contact .moon { position: absolute; right: 40px; top: 30px; width: 90px; height: 90px; opacity: 0.9; }
+
+  footer { padding: 30px 0 46px; font-family: var(--mono); font-size: 12.5px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 780px) {
+    .menu { display: none; }
+    .about, .grid, .skills { grid-template-columns: 1fr; }
+    .card.wide { grid-column: auto; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .sky { right: -260px; opacity: 0.5; }
+    .contact { padding: 28px; }
+    .contact .moon { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <!-- sun, orbits, planets, moon and a few stars -->
-  <svg class="sky" viewBox="0 0 520 420" aria-hidden="true">
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><b>~/</b>sudip-paudel</a>
+    <div class="menu">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="sky" viewBox="0 0 560 460" aria-hidden="true">
     <defs>
-      <radialGradient id="sunfill" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ffd98a"/>
-        <stop offset="60%" stop-color="#f2b04a"/>
-        <stop offset="100%" stop-color="#e08a32"/>
+      <radialGradient id="sunfill" cx="45%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#ffe2a0"/>
+        <stop offset="55%" stop-color="#f4b04c"/>
+        <stop offset="100%" stop-color="#df8231"/>
       </radialGradient>
       <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#f6c262" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#f6c262" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#f3b452" stop-opacity="0.38"/>
+        <stop offset="100%" stop-color="#f3b452" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <circle cx="400" cy="150" r="150" fill="url(#glow)"/>
-    <g fill="none" stroke="#d9d5cc" stroke-width="1">
-      <ellipse cx="400" cy="150" rx="120" ry="44" transform="rotate(-14 400 150)"/>
-      <ellipse cx="400" cy="150" rx="190" ry="72" transform="rotate(-14 400 150)" stroke-dasharray="2 5"/>
-      <ellipse cx="400" cy="150" rx="270" ry="104" transform="rotate(-14 400 150)"/>
+    <circle cx="400" cy="170" r="170" fill="url(#glow)"/>
+    <g fill="none" stroke="#c9ced6" stroke-width="1">
+      <circle cx="400" cy="170" r="100"/>
+      <circle cx="400" cy="170" r="160" stroke-dasharray="2 6"/>
+      <circle cx="400" cy="170" r="230"/>
     </g>
-    <circle cx="400" cy="150" r="54" fill="url(#sunfill)"/>
-    <!-- planets on orbits -->
-    <circle cx="290" cy="196" r="6" fill="#8a96a8"/>
-    <circle cx="222" cy="158" r="9" fill="#5f87b5"/>
-    <!-- earth's moon -->
-    <circle cx="206" cy="146" r="3.2" fill="#b9bcc2"/>
-    <circle cx="146" cy="226" r="7" fill="#c46a46"/>
-    <!-- stars -->
-    <g fill="#9aa0aa">
-      <circle cx="60" cy="40" r="1.4"/><circle cx="130" cy="80" r="1"/><circle cx="250" cy="30" r="1.2"/>
-      <circle cx="330" cy="330" r="1.1"/><circle cx="480" cy="330" r="1.3"/><circle cx="200" cy="300" r="1"/>
-      <circle cx="90" cy="150" r="1.1"/><circle cx="300" cy="90" r="0.9"/>
+    <circle cx="400" cy="170" r="56" fill="url(#sunfill)"/>
+    <g class="orbit-a"><circle cx="300" cy="170" r="6" fill="#8d98aa"/></g>
+    <g class="orbit-b"><circle cx="400" cy="330" r="9" fill="#4f7fb8"/><circle cx="416" cy="320" r="3" fill="#b8bcc4"/></g>
+    <g class="orbit-c"><circle cx="170" cy="170" r="7" fill="#c5694a"/></g>
+    <g fill="#a0a7b2">
+      <circle cx="60" cy="50" r="1.4"/><circle cx="140" cy="100" r="1"/><circle cx="250" cy="40" r="1.2"/>
+      <circle cx="330" cy="410" r="1.1"/><circle cx="520" cy="400" r="1.3"/><circle cx="210" cy="360" r="1"/>
+      <circle cx="90" cy="250" r="1.1"/>
     </g>
-    <g stroke="#b0b4bb" stroke-width="1" stroke-linecap="round">
-      <path d="M30 110 v8 M26 114 h8"/><path d="M262 380 v8 M258 384 h8"/><path d="M180 20 v6 M177 23 h6"/>
+    <g stroke="#a9afb9" stroke-width="1" stroke-linecap="round">
+      <path d="M30 130 v8 M26 134 h8"/><path d="M262 430 v8 M258 434 h8"/><path d="M190 22 v6 M187 25 h6"/>
     </g>
   </svg>
 
-  <div class="page inner">
+  <div class="wrap">
+    <span class="status"><i></i>open to a 6-month internship · early 2027</span>
     <h1>Sudip Kumar Paudel</h1>
-    <div class="role">Data science, physics and analytics · astronomy researcher</div>
-    <div class="links sans">
-      <a href="mailto:sudip-kumar.paudel@epita.fr">Email</a>
-      <a href="https://github.com/samarpansudip">GitHub</a>
-      <a href="https://www.linkedin.com/in/sudipkumarpaudel/">LinkedIn</a>
-      <a href="cv.pdf">CV (PDF)</a>
+    <div class="tagline"><span>&gt;</span> data science · physics · analytics · astronomy</div>
+    <p class="lead">MSc Data Science and Analytics student at EPITA Paris. I build forecasting models for energy and space weather, and the pipelines that keep them running.</p>
+    <div class="cta">
+      <a class="btn dark" href="cv.pdf">download cv.pdf</a>
+      <a class="btn" href="https://github.com/samarpansudip">github</a>
+      <a class="btn" href="https://www.linkedin.com/in/sudipkumarpaudel/">linkedin</a>
+      <a class="btn" href="mailto:sudip-kumar.paudel@epita.fr">email</a>
     </div>
 
     <div class="phases" aria-hidden="true">
-      <!-- new, crescent, half, gibbous, full, gibbous, half, crescent -->
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#e7e5e0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#e7e5e0"/><path d="M8 1 a7 7 0 0 1 0 14 a4 7 0 0 0 0 -14z" fill="#c9cbd0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#e7e5e0"/><path d="M8 1 a7 7 0 0 1 0 14z" fill="#c9cbd0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#c9cbd0"/><path d="M8 1 a7 7 0 0 0 0 14 a4 7 0 0 1 0 -14z" fill="#e7e5e0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#c9cbd0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#c9cbd0"/><path d="M8 1 a7 7 0 0 1 0 14 a4 7 0 0 1 0 -14z" fill="#e7e5e0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#e7e5e0"/><path d="M8 1 a7 7 0 0 0 0 14z" fill="#c9cbd0"/></svg>
-      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#e7e5e0"/><path d="M8 1 a7 7 0 0 0 0 14 a4 7 0 0 1 0 -14z" fill="#c9cbd0"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#d9dce1"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#d9dce1"/><path d="M8 1 a7 7 0 0 1 0 14 a4 7 0 0 0 0 -14z" fill="#ffffff"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#d9dce1"/><path d="M8 1 a7 7 0 0 1 0 14z" fill="#ffffff"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffffff"/><path d="M8 1 a7 7 0 0 0 0 14 a4 7 0 0 1 0 -14z" fill="#d9dce1"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffffff" stroke="#d9dce1"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffffff"/><path d="M8 1 a7 7 0 0 1 0 14 a4 7 0 0 1 0 -14z" fill="#d9dce1"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#d9dce1"/><path d="M8 1 a7 7 0 0 0 0 14z" fill="#ffffff"/></svg>
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#d9dce1"/><path d="M8 1 a7 7 0 0 0 0 14 a4 7 0 0 1 0 -14z" fill="#ffffff"/></svg>
       <div class="rule"></div>
     </div>
   </div>
 </header>
 
-<main class="page">
-
-  <section id="about">
-    <h2 class="sans">About</h2>
-    <p>I grew up in Mudikuwa, Parbat, in western Nepal, and studied Physics, with minors in Mathematics and Statistics, at Prithvi Narayan Campus (Tribhuvan University) in Pokhara. Since 2018 I have been a research member of the Pokhara Astronomical Society.</p>
-    <p>My BSc thesis was about the solar wind and geomagnetic storms. Working through NASA and NOAA data for it is how I started programming, and it is the reason I moved to data science. I am now doing an MSc in Data Science and Analytics at EPITA in Paris.</p>
-    <p>Most of what I build is forecasting: electricity demand in France, and geomagnetic activity from solar wind data. I like taking a model all the way to a pipeline that runs every day and checks itself.</p>
-    <div class="note">I am looking for a 6-month paid end of studies internship, starting early 2027, in data science, ML engineering or research. Energy and space weather are the areas I care about most.</div>
-  </section>
-
-  <section id="projects">
-    <h2 class="sans">Projects</h2>
-
-    <div class="entry">
-      <div class="head"><h3>Forecasting electricity demand in France</h3><span class="when sans">2026</span></div>
-      <div class="meta">Personal project</div>
-      <p>Next-day forecast of France's electricity consumption, every 30 minutes, from RTE open data and temperature. On 2025 data my model had 2.49% error. RTE's own forecast had 2.68% and a simple baseline 6.45% (my model used measured temperatures, RTE works from forecasts). Consumption goes up by about 2,400 MW for each degree below 15 °C, mostly from electric heating.</p>
-      <p>An Airflow pipeline downloads new data each day, checks it with Great Expectations, stores it in PostgreSQL and writes the next forecast. Grafana shows forecast against actual.</p>
-      <div class="tools sans"><span>LightGBM</span><span>Airflow</span><span>Great Expectations</span><span>PostgreSQL</span><span>Grafana</span><span>FastAPI</span><span>Docker</span></div>
-      <div class="repo sans"><a href="https://github.com/samarpansudip/France-Electricity-Forecast">github.com/samarpansudip/France-Electricity-Forecast</a></div>
+<section id="about">
+  <div class="wrap">
+    <div class="label">// about</div>
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I am doing an MSc in Computer Science, Data Science and Analytics track, at EPITA in Paris. The coursework is finished: deep learning, computer vision, NLP, machine learning, predictive analytics, big data and cloud computing on AWS, NoSQL databases, data science in production and data visualization. The degree is awarded after a 6-month end of studies internship, which I am looking for now.</p>
+        <p>At EPITA I worked on team projects like SHEAR, a turbulence prediction platform, and a RAG chatbot for EU law. In my own time I built two forecasting projects end to end: one for French electricity demand, one for geomagnetic storms.</p>
+        <p>Before Paris I did a BSc in Physics, with minors in Mathematics and Statistics, at Tribhuvan University in Pokhara. That is where I got into space weather.</p>
+      </div>
+      <div class="panel">
+        <div class="bar"><i></i><i></i><i></i><span>sudip.json</span></div>
+<pre>{
+  <span class="k">"from"</span>: <span class="s">"Mudikuwa, Parbat, Nepal"</span>,
+  <span class="k">"lives_in"</span>: <span class="s">"Paris area, France"</span>,
+  <span class="k">"studying"</span>: <span class="s">"MSc Data Science, EPITA"</span>,
+  <span class="k">"looking_for"</span>: <span class="s">"6-month internship"</span>,
+  <span class="k">"start"</span>: <span class="s">"early 2027"</span>,
+  <span class="k">"interests"</span>: [<span class="s">"energy"</span>, <span class="s">"space weather"</span>],
+  <span class="k">"languages"</span>: [<span class="s">"Nepali"</span>, <span class="s">"English B2"</span>, <span class="s">"French A2"</span>]
+}</pre>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="entry">
-      <div class="head"><h3>Geomagnetic storm forecasting from solar wind data</h3><span class="when sans">2026</span></div>
-      <div class="meta">Personal research project</div>
-      <p>Forecasts the Kp index 3 to 24 hours ahead from hourly NASA OMNI 2 data. On 2020-2025 test data the 3-hour error was 0.69 Kp, against 0.83 for persistence. Storms are rare, so I scored them separately (TSS and average precision) and used SHAP to see which solar wind inputs the model relies on. The report also looks at the May 2024 superstorm, which the model did not see coming.</p>
-      <div class="tools sans"><span>LightGBM</span><span>SHAP</span><span>NASA OMNI 2</span><span>pandas</span></div>
-      <div class="repo sans"><a href="https://github.com/samarpansudip/geomagnetic-storm-forecast">github.com/samarpansudip/geomagnetic-storm-forecast</a></div>
+<section id="projects">
+  <div class="wrap">
+    <div class="label">// projects</div>
+    <h2>Things I have built</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div class="top"><span class="kind">personal · energy</span><span class="kind">2026</span></div>
+        <h3>France electricity demand forecasting</h3>
+        <p>Next-day forecast of national consumption every 30 minutes from RTE open data and temperature. A daily Airflow pipeline checks the data, stores it in PostgreSQL and writes the forecast; Grafana compares it with the actual load.</p>
+        <div class="metric">error <b>2.49%</b> · RTE 2.68% · baseline 6.45%</div>
+        <div class="tags"><span>lightgbm</span><span>airflow</span><span>great-expectations</span><span>postgresql</span><span>grafana</span><span>fastapi</span><span>docker</span></div>
+        <a class="repo" href="https://github.com/samarpansudip/France-Electricity-Forecast">→ view repo</a>
+      </div>
+
+      <div class="card">
+        <div class="top"><span class="kind">personal research · space weather</span><span class="kind">2026</span></div>
+        <h3>Geomagnetic storm forecasting</h3>
+        <p>Forecasts the Kp index 3 to 24 hours ahead from hourly NASA OMNI 2 solar wind data. Rare storms are scored with TSS and average precision, and SHAP shows what the model relies on. The report includes the May 2024 superstorm, which it missed.</p>
+        <div class="metric">3h error <b>0.69 Kp</b> · persistence 0.83</div>
+        <div class="tags"><span>lightgbm</span><span>shap</span><span>nasa-omni</span><span>pandas</span></div>
+        <a class="repo" href="https://github.com/samarpansudip/geomagnetic-storm-forecast">→ view repo</a>
+      </div>
+
+      <div class="card">
+        <div class="top"><span class="kind">EPITA master's project · team of 3</span><span class="kind">2026</span></div>
+        <h3>SHEAR: turbulence flow prediction</h3>
+        <p>Web platform that predicts 3D turbulence stress around a shape. I built the uncertainty and flow regime map and the parameter explorer.</p>
+        <div class="tags"><span>pytorch</span><span>pytorch-geometric</span><span>e3nn</span></div>
+        <a class="repo" href="https://github.com/Prerna2912/SHEAR">→ view repo</a>
+      </div>
+
+      <div class="card">
+        <div class="top"><span class="kind">EPITA Kaggle Week · team of 4</span><span class="kind">2026</span></div>
+        <h3>EU women's safety chatbot (RAG)</h3>
+        <p>Answers questions on EU women's safety law and cites its sources. I built the Gradio app, the Teams bot, the Slack reporting tool and the uv setup.</p>
+        <div class="tags"><span>rag</span><span>faiss</span><span>bm25</span><span>openai</span><span>gradio</span></div>
+        <a class="repo" href="https://github.com/kpnihal006/rag-pipeline-women-safety">→ view repo</a>
+      </div>
+
+      <div class="card wide">
+        <div class="top"><span class="kind">EPITA cloud computing course</span><span class="kind">2026</span></div>
+        <h3>Healthcare data pipeline on AWS</h3>
+        <p>S3 uploads trigger Lambda, Glue builds a Bronze/Silver/Gold data lake and Athena runs the SQL. A Random Forest predicts 30-day patient readmission (76% accuracy).</p>
+        <div class="tags"><span>s3</span><span>lambda</span><span>glue</span><span>athena</span><span>scikit-learn</span></div>
+      </div>
+
     </div>
+  </div>
+</section>
 
-    <div class="entry">
-      <div class="head"><h3>SHEAR: turbulence flow prediction</h3><span class="when sans">2026</span></div>
-      <div class="meta">Master's project, team of 3</div>
-      <p>A web platform that predicts 3D turbulence stress around a shape from flow speed and angle. My parts were the uncertainty and flow regime map, and the parameter explorer.</p>
-      <div class="tools sans"><span>PyTorch</span><span>PyTorch Geometric</span><span>e3nn</span></div>
-      <div class="repo sans"><a href="https://github.com/Prerna2912/SHEAR">github.com/Prerna2912/SHEAR</a></div>
+<section id="education">
+  <div class="wrap">
+    <div class="label">// education</div>
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="row">
+        <div class="when">2025 → 2027</div>
+        <div>
+          <h3>MSc in Computer Science, Data Science and Analytics</h3>
+          <p>EPITA, Paris. Degree awarded after the end of studies internship.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2017 → 2021</div>
+        <div>
+          <h3>BSc in Physics, minors in Mathematics and Statistics</h3>
+          <p>Prithvi Narayan Campus, Tribhuvan University, Pokhara.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2018 → now</div>
+        <div>
+          <h3>Research member, Pokhara Astronomical Society</h3>
+          <p>Certificates: Deep Learning with Python and DBMS (SQL), Code IT (2026); School on Astronomy and Space Science, Kathmandu (2019).</p>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="entry">
-      <div class="head"><h3>EU women's safety chatbot (RAG)</h3><span class="when sans">2026</span></div>
-      <div class="meta">Kaggle Week, team of 4</div>
-      <p>Answers questions about EU women's safety law from official documents and cites the page it used. I built the Gradio app, the Microsoft Teams bot, the Slack reporting tool and the uv setup.</p>
-      <div class="tools sans"><span>FAISS</span><span>BM25</span><span>OpenAI API</span><span>Gradio</span></div>
-      <div class="repo sans"><a href="https://github.com/kpnihal006/rag-pipeline-women-safety">github.com/kpnihal006/rag-pipeline-women-safety</a></div>
+<section id="skills">
+  <div class="wrap">
+    <div class="label">// skills</div>
+    <h2>Tools I use</h2>
+    <div class="skills">
+      <div class="box"><h3>data &amp; ml</h3><div class="tags"><span>python</span><span>sql</span><span>java</span><span>pandas</span><span>numpy</span><span>scikit-learn</span><span>lightgbm</span><span>shap</span><span>statistics</span></div></div>
+      <div class="box"><h3>deep learning</h3><div class="tags"><span>pytorch</span><span>pytorch-geometric</span><span>transformers</span><span>hugging-face</span><span>rag</span><span>faiss</span></div></div>
+      <div class="box"><h3>pipelines &amp; cloud</h3><div class="tags"><span>airflow</span><span>docker</span><span>fastapi</span><span>postgresql</span><span>mongodb</span><span>great-expectations</span><span>pytest</span><span>uv</span><span>aws</span></div></div>
+      <div class="box"><h3>visualization</h3><div class="tags"><span>matplotlib</span><span>seaborn</span><span>tableau</span><span>grafana</span></div></div>
     </div>
+  </div>
+</section>
 
-    <div class="entry">
-      <div class="head"><h3>Healthcare data pipeline on AWS</h3><span class="when sans">2026</span></div>
-      <div class="meta">Cloud Computing course project</div>
-      <p>S3 uploads trigger Lambda, Glue builds a Bronze/Silver/Gold data lake and Athena runs the SQL. A Random Forest predicts 30-day readmission (76% accuracy).</p>
-      <div class="tools sans"><span>S3</span><span>Lambda</span><span>Glue</span><span>Athena</span><span>scikit-learn</span></div>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <svg class="moon" viewBox="0 0 90 90" aria-hidden="true">
+        <circle cx="45" cy="45" r="34" fill="#e9ecf1"/>
+        <circle cx="60" cy="38" r="32" fill="#1b1f27"/>
+      </svg>
+      <div class="label">// contact</div>
+      <h2>Let's talk</h2>
+      <p>I am looking for a paid end of studies internship in data science, ML engineering or research, from early 2027. Email is the best way to reach me.</p>
+      <div class="cta">
+        <a class="btn dark" href="mailto:sudip-kumar.paudel@epita.fr">sudip-kumar.paudel@epita.fr</a>
+        <a class="btn" href="https://www.linkedin.com/in/sudipkumarpaudel/">linkedin</a>
+        <a class="btn" href="https://github.com/samarpansudip">github</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="entry">
-      <div class="head"><h3>Solar wind and electron flux during geomagnetic storms</h3><span class="when sans">2021</span></div>
-      <div class="meta">BSc final year project, Tribhuvan University</div>
-      <p>Looked at how Bz, flow pressure, wind speed and electron flux change during storm events, using NASA OMNI and NOAA GOES data in Python.</p>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2 class="sans">Education</h2>
-    <dl class="two">
-      <dt class="sans">2025 - 2027</dt>
-      <dd><strong>MSc in Computer Science (Data Science and Analytics)</strong>, EPITA, Paris. Degree awarded after the end of studies internship.</dd>
-      <dt class="sans">2017 - 2021</dt>
-      <dd><strong>BSc in Physics</strong>, minors in Mathematics and Statistics, Prithvi Narayan Campus, Tribhuvan University, Pokhara.</dd>
-      <dt class="sans">2018 - now</dt>
-      <dd>Research member, Pokhara Astronomical Society.</dd>
-      <dt class="sans">Certificates</dt>
-      <dd>Deep Learning with Python, and Database Management System (SQL), Code IT, Nepal (2026). School on Astronomy and Space Science, B.P. Koirala Memorial Planetarium, Kathmandu (2019).</dd>
-    </dl>
-  </section>
-
-  <section id="skills">
-    <h2 class="sans">Skills</h2>
-    <dl class="two">
-      <dt class="sans">Data and ML</dt><dd>Python, SQL, Java, pandas, NumPy, scikit-learn, LightGBM, SHAP, statistics</dd>
-      <dt class="sans">Deep learning</dt><dd>PyTorch, PyTorch Geometric, Transformers, Hugging Face, RAG, FAISS</dd>
-      <dt class="sans">Pipelines and cloud</dt><dd>Airflow, Docker, FastAPI, PostgreSQL, MongoDB, Great Expectations, pytest, uv, AWS</dd>
-      <dt class="sans">Visualization</dt><dd>Matplotlib, Seaborn, Tableau, Grafana</dd>
-      <dt class="sans">Languages</dt><dd>Nepali (native), English (IELTS B2), French (TCF A2, learning)</dd>
-    </dl>
-  </section>
-
-  <section id="contact">
-    <h2 class="sans">Contact</h2>
-    <p>The easiest way to reach me is by email: <a href="mailto:sudip-kumar.paudel@epita.fr">sudip-kumar.paudel@epita.fr</a>. I live near Paris.</p>
-  </section>
-
-  <footer class="sans">
-    <span>Sudip Kumar Paudel, <span id="yr">2026</span></span>
-    <span>Mudikuwa, Parbat → Pokhara → Paris</span>
-  </footer>
-</main>
+<footer class="wrap">
+  <span>© <span id="yr">2026</span> Sudip Kumar Paudel</span>
+  <span>Parbat → Pokhara → Paris</span>
+</footer>
 
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
